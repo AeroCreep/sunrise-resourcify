@@ -302,8 +302,14 @@ fn render_browse(
         tab_x += 118.0;
     }
 
-    let fixed = 56.0 + 6.0 + 140.0 + 8.0 + 22.0 + 4.0 + 50.0 + 4.0 + 22.0;
-    let search_w = (cw - fixed).max(120.0);
+    let search_btn_w = 52.0;
+    let sort_w = 116.0;
+    let nav_w = 20.0;
+    let label_w = 46.0;
+    let gaps = 4.0 + 4.0 + 4.0 + 2.0 + 2.0;
+    let fixed = search_btn_w + sort_w + nav_w + label_w + nav_w + gaps;
+    let search_w = (cw - fixed).max(50.0);
+    let icon_side = if config.full_res_thumbnail { 256 } else { 64 };
     let search = [x, 68.0, search_w, 20.0];
     draw.fill(search, 0xFF0C1018);
     draw_border(draw, search, C_BORDER);
@@ -315,11 +321,11 @@ fn render_browse(
     let shown = clip_str(draw, placeholder, search_w - 12.0);
     draw.text(&shown, [search[0] + 5.0, 74.0], color, false);
 
-    let mut bx = x + search_w + 6.0;
-    let search_btn = [bx, 68.0, 56.0, 20.0];
+    let mut bx = x + search_w + 4.0;
+    let search_btn = [bx, 68.0, search_btn_w, 20.0];
     button_hot(draw, hotspots, search_btn, "Search", mouse, true, Action::SubmitSearch);
-    bx += 56.0 + 6.0;
-    let sort_btn = [bx, 68.0, 140.0, 20.0];
+    bx += search_btn_w + 4.0;
+    let sort_btn = [bx, 68.0, sort_w, 20.0];
     button_hot(
         draw,
         hotspots,
@@ -329,15 +335,15 @@ fn render_browse(
         true,
         Action::SortNext,
     );
-    bx += 140.0 + 8.0;
-    let prev = [bx, 68.0, 22.0, 20.0];
+    bx += sort_w + 4.0;
+    let prev = [bx, 68.0, nav_w, 20.0];
     button_hot(draw, hotspots, prev, "<", mouse, b.offset >= PAGE_SIZE, Action::PagePrev);
-    bx += 22.0 + 4.0;
+    bx += nav_w + 2.0;
     let pages = page_count(b.total.max(b.offset + PAGE_SIZE));
     let label = format!("{}/{}", b.offset / PAGE_SIZE + 1, pages);
-    draw_centered(draw, &label, [bx, 68.0, 50.0, 20.0], 74.0, C_MUTED);
-    bx += 50.0 + 4.0;
-    let next = [bx, 68.0, 22.0, 20.0];
+    draw_centered(draw, &label, [bx, 68.0, label_w, 20.0], 74.0, C_MUTED);
+    bx += label_w + 2.0;
+    let next = [bx, 68.0, nav_w, 20.0];
     button_hot(
         draw,
         hotspots,
@@ -409,7 +415,7 @@ fn render_browse(
                     tx,
                     hit.icon_url.as_deref(),
                     icon,
-                    64,
+                    icon_side,
                     &hit.title,
                 );
                 let tx0 = r[0] + 43.0;
@@ -1019,12 +1025,6 @@ fn handle_action(
                 app.start_search(tx, pt, q, s, 0);
             }
         }
-        Action::SortPrev => {
-            if let View::Browse(b) = &app.view {
-                let (pt, q, s) = (b.pack_type, b.query.clone(), b.sort.prev());
-                app.start_search(tx, pt, q, s, 0);
-            }
-        }
         Action::PagePrev => {
             if let View::Browse(b) = &app.view {
                 if b.offset >= PAGE_SIZE {
@@ -1131,7 +1131,7 @@ fn handle_action(
         }
         Action::Done => {
             app.modal = None;
-            host.close_screen();
+            host.mod_screen_close(MOD_ID);
         }
         Action::RetryProject => {
             if let View::Project(p) = &app.view {
@@ -1143,12 +1143,6 @@ fn handle_action(
                     p.icon_url.clone(),
                 );
                 app.open_project(tx, pt, id, title, author, icon);
-            }
-        }
-        Action::RetryUpdates => {
-            if let View::Updates(u) = &app.view {
-                let (pt, w) = (u.pack_type, u.world.clone());
-                app.open_updates(tx, pt, w);
             }
         }
     }

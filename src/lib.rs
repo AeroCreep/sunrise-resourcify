@@ -85,7 +85,7 @@ impl Hooks for Mod {
                     let mut s = state.lock().unwrap();
                     s.open_browse(&tx, PackType::ResourcePack);
                 }
-                host.mod_screen_open(MOD_ID);
+                host.mod_screen_open_child(MOD_ID);
             },
         ));
     }

@@ -1,0 +1,21 @@
+Sunrise 0.1.0
+Sunrise: content from 4 mod(s) in C:\Shivesh\Sunrise Stuff\resourcify port\sunrise-resourcify\.\target/sunrise-mod/run\home\.sunrise-cache\mod-content\7bb1d29e844ba0c5
+Sunrise: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version
+Sunrise: block sprites: 1301 layers at 64 px (largest 64 px, budget 256 MiB)
+load core tables: 2.42s
+load pack tables: 2.69s
+load items: 16.87s
+Sunrise: resources loaded in 40.9s; 35723 block states, 1658 items, 67 biomes; 15 worker threads
+Sunrise: no sounds in the active resources; prepare the game again in the launcher (or run sunrise-prepare sounds)
+Sunrise: audio output Speakers (Realtek(R) Audio) (48000 Hz, 2 channels, f32)
+Sunrise: control socket C:\Users\shiva\AppData\Local\Temp\sunrise-control.json
+Sunrise renderer: Intel(R) Arc(TM) 140T GPU (16GB) (Vulkan, IntegratedGpu)
+Sunrise renderer: requesting the device (driver Intel Corporation 101.8860) with features [TEXTURE_FORMAT_16BIT_NORM | TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES | PIPELINE_STATISTICS_QUERY | TIMESTAMP_QUERY_INSIDE_ENCODERS | TIMESTAMP_QUERY_INSIDE_PASSES | MAPPABLE_PRIMARY_BUFFERS | MULTI_DRAW_INDIRECT_COUNT | VERTEX_WRITABLE_STORAGE | CLEAR_TEXTURE | TEXTURE_ATOMIC | SHADER_EARLY_DEPTH_TEST | SUBGROUP | SUBGROUP_BARRIER | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | RG11B10UFLOAT_RENDERABLE | FLOAT32_FILTERABLE | FLOAT32_BLENDABLE] and the adapter's limits (buffers up to 4294901760 bytes, storage bindings up to 1073741820 bytes, 2048 texture layers)
+Sunrise renderer: device ready; configuring the surface (2240x1260 Bgra8Unorm, Fifo)
+Sunrise renderer: HDR output not offered by this display
+Sunrise renderer: creating the pipelines
+Sunrise renderer: pipelines ready (multi-draw on, occlusion culling on, GPU culling available, GPU timer on)
+Sunrise renderer: acquiring the first frame
+Sunrise renderer: submitting the first frame
+Sunrise renderer: presenting the first frame
+Sunrise: first frame after 1782 ms

@@ -1,10 +1,14 @@
 # Before releasing, write a summary of at least 25 characters and a description
 # of at least 125 characters. Add at least one [[screenshots]] entry.
-summary = "Browse, install and update Modrinth resource packs, data packs, shader packs and worlds inside Minecraft."
-description = "Sunrise Resourcify is a native port of Resourcify for Sunrise. It adds an in-game browser for Modrinth resource packs, data packs, Iris and OptiFine shader packs and worlds, plus an updater that keeps installed packs current. Downloads stay inside your Minecraft instance folder; the mod only contacts Modrinth's API and CDN."
+summary = "Browse, install and update Modrinth resource packs, data packs and shader packs inside Minecraft."
+description = "Sunrise Resourcify is a native port of Resourcify for Sunrise. It adds an in-game browser for Modrinth resource packs, data packs and shader packs, plus an updater that keeps installed packs current. Downloads stay inside your Minecraft instance folder; the mod only contacts Modrinth's API and CDN."
 
 categories = ["management", "utility"]
 
-# [[screenshots]]
-# path = "page/screenshot.png"
-# caption = "What the screenshot shows"
+[[screenshots]]
+path = "page/browser.png"
+caption = "Browsing resource packs on Modrinth inside Minecraft"
+
+[[screenshots]]
+path = "page/project.png"
+caption = "A project page with its gallery and description"

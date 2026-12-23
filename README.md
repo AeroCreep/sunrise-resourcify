@@ -1,15 +1,13 @@
 # Sunrise Resourcify
 
-An in-game resource pack, data pack, shader pack and world browser and updater for [Sunrise](https://playsunrise.net), ported as a native mod from [DeDiamondPro/Resourcify](https://github.com/DeDiamondPro/Resourcify).
-
-Work in progress — early port.
+An in-game resource pack, data pack and shader pack browser and updater for [Sunrise](https://playsunrise.net), ported as a native mod from [DeDiamondPro/Resourcify](https://github.com/DeDiamondPro/Resourcify).
 
 ## What it does
 
-- Browse and search Modrinth for resource packs, data packs, Iris/OptiFine shader packs and worlds, and install them into your game folder.
+- Browse and search Modrinth for resource packs, data packs and shader packs, and install them into your game folder.
 - Check installed packs for updates and update them from the same screen.
-- Adds browse/update buttons to the pack screens.
-- Everything is kept inside your Minecraft instance folder (`resourcepacks/`, `shaderpacks/`, `saves/`).
+- Adds a Resourcify button to the title screen and the pack selection screens.
+- Everything is kept inside your Minecraft instance folder (`resourcepacks/`, `shaderpacks/`, and a world's `datapacks/`).
 
 ## Network
 

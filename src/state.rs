@@ -150,7 +150,6 @@ pub enum Action {
     Tab(PackType),
     SubmitSearch,
     SortNext,
-    SortPrev,
     PagePrev,
     PageNext,
     OpenProject {
@@ -179,7 +178,6 @@ pub enum Action {
     PickWorld(String),
     Done,
     RetryProject,
-    RetryUpdates,
 }
 
 #[derive(Clone, Debug)]
