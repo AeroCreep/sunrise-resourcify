@@ -1,0 +1,16 @@
+id = "resourcify"
+name = "Sunrise Resourcify"
+version = "0.1.0"
+description = "Browse, install and update Modrinth resource packs, data packs, shader packs and worlds inside Minecraft."
+authors = ["Shivesh SB"]
+license = "LGPL-3.0"
+license_url = "https://github.com/AeroCreep/sunrise-resourcify/blob/main/LICENSE.LESSER"
+credits = "Ported from Resourcify by DeDiamondPro"
+homepage = "https://github.com/AeroCreep/sunrise-resourcify"
+issues = "https://github.com/AeroCreep/sunrise-resourcify/issues"
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "client"
+
+[native]
+game = "26.3"
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
