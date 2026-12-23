@@ -11,7 +11,9 @@ An in-game resource pack, data pack and shader pack browser and updater for [Sun
 
 ## Network
 
-The mod contacts only Modrinth: `api.modrinth.com` (search, project and version metadata, update checks) and `cdn.modrinth.com` (downloading the files you pick). It does not send account data or telemetry and has no ads.
+The mod contacts only Modrinth: `api.modrinth.com` (search, project and version metadata, update checks) and `cdn.modrinth.com` (downloading the files you pick and their icons/gallery images). It does not send account data or telemetry and has no ads.
+
+It writes downloaded packs to `resourcepacks/`, `shaderpacks/` or `saves/<world>/datapacks/`, its settings to `config/resourcify.json`, and temporary downloads to `resourcify-temp/` (removed after each download).
 
 ## Licence
 
