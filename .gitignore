@@ -3,3 +3,7 @@
 /reference
 *.tmp
 run-game*.log
+
+release*.log
+run-*.log
+*.err.log
