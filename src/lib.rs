@@ -70,8 +70,26 @@ impl Hooks for Mod {
             "packs" | "resource_packs" | "data_packs" | "shader_packs"
         );
         let is_title = screen.id == "title";
-        if !is_pack && !is_title {
+        let is_options = screen.id == "options";
+        if !is_pack && !is_title && !is_options {
             return;
+        }
+        let mut default_type = PackType::ResourcePack;
+        if is_options {
+            let mut text = String::new();
+            for child in event.widgets.children() {
+                if let Some(message) = &child.message {
+                    collect_text(message, &mut text);
+                    text.push('\n');
+                }
+            }
+            let lower = text.to_ascii_lowercase();
+            if lower.contains("shader options")
+                || lower.contains("shader_options")
+                || lower.contains("pick a shader pack")
+            {
+                default_type = PackType::ShaderPack;
+            }
         }
         let [sx, sy, sw, _sh] = screen.rect;
         let rect = [sx + sw - 94.0, sy + 6.0, 86.0, 20.0];
@@ -83,7 +101,7 @@ impl Hooks for Mod {
             move |_b: &mut ButtonState, host: &mut dyn ClientHost| {
                 {
                     let mut s = state.lock().unwrap();
-                    s.open_browse(&tx, PackType::ResourcePack);
+                    s.open_browse(&tx, default_type);
                 }
                 host.mod_screen_open_child(MOD_ID);
             },
@@ -170,6 +188,19 @@ impl Hooks for Mod {
         } else {
             Flow::Continue
         }
+    }
+}
+
+fn collect_text(text: &Text, out: &mut String) {
+    match &text.content {
+        mod_api::text::TextContent::Literal(s) => out.push_str(s),
+        mod_api::text::TextContent::Translatable { key, fallback, .. } => {
+            out.push_str(fallback.as_deref().unwrap_or(key));
+        }
+        _ => {}
+    }
+    for child in &text.children {
+        collect_text(child, out);
     }
 }
 
